@@ -1,0 +1,52 @@
+name: jenkins-docker-nexus-pipeline
+
+services:
+  nginx:
+    image: nginx:stable-alpine
+    container_name: nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - jenkins
+      - nexus
+    restart: unless-stopped
+    networks:
+      - cicd
+
+  jenkins:
+    image: jenkins/jenkins:lts-jdk17
+    container_name: jenkins
+    ports:
+      - "50000:50000"
+    group_add:
+      - "${DOCKER_GID:-998}"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    networks:
+      - cicd
+
+  nexus:
+    image: sonatype/nexus3:3.98.5
+    container_name: nexus
+    ports:
+      - "8081:8081"
+      - "8082:8082"
+    environment:
+      INSTALL4J_ADD_VM_PARAMS: "-Xms1g -Xmx2g -XX:MaxDirectMemorySize=2g"
+    volumes:
+      - nexus_data:/nexus-data
+    restart: unless-stopped
+    networks:
+      - cicd
+
+networks:
+  cicd:
+    driver: bridge
+
+volumes:
+  jenkins_home:
+  nexus_data:

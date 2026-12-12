@@ -1,0 +1,1 @@
+End-to-end CI/CD pipeline using Jenkins, Docker, Nexus Repository, Docker Compose, and Nginx reverse proxy.
