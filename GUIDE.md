@@ -1,10 +1,10 @@
 # DevOps Quick Guide
 
-Both projects use port 80. Run one at a time. Before Project 1, stop Apache: `sudo service apache2 stop`.
+Both projects use port 80
 
 ## 1. Installation (first time)
 
-- **Project 1:** Docker Engine and Compose v2. The `jenkins/` folder is empty, so the stock Jenkins image lacks the Docker CLI and pipeline stages 2 to 5 fail until a custom image exists.
+- **Project 1:** Docker Engine and Compose v2. 
 - **Project 2:** full steps in [moodle/INSTALLATION.md](moodle/INSTALLATION.md).
 
 ---
