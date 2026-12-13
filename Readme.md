@@ -34,7 +34,7 @@ Repository layout:
 1. Start Nginx, Jenkins, and Nexus. The `app` service is not started yet, because its image only exists after the first pipeline run:
 
    ```bash
-   docker compose up -d nginx jenkins nexus
+   docker compose up -d --no-deps nginx jenkins nexus
    ```
 
 2. **Nexus:** get the initial admin password, then open `http://nexus.localhost` and log in:
@@ -71,7 +71,7 @@ The `docker logout` post step runs on every build.
 ### Quick run
 
 ```bash
-docker compose up -d nginx jenkins nexus   # once, if not already running
+docker compose up -d --no-deps nginx jenkins nexus   # once, if not already running
 # In Jenkins, open todo-app-cicd and click "Build Now"
 docker compose ps                          # check that app is running
 ```
