@@ -8,7 +8,13 @@ Moodle 4.0.12 is installed on Ubuntu 20.04 with Apache 2.4.41, PHP 7.4.3, and My
 
 Setup: install packages (Steps 2 and 3), download Moodle (Step 4), copy the code and create the data directory (Step 5), create the database (Step 6), and run the web installer (Step 7).
 
-Deployment: the code is served by Apache from `/var/www/html/moodle`. After installation, keep the web root at 0755 (`sudo chmod -R 0755 /var/www/html/moodle`).
+Run and deployment (short):
+
+1. Start the services: `sudo service mysql start` and `sudo service apache2 start`.
+2. Open `http://localhost/moodle`. Log in as the administrator at `http://localhost/moodle/login/index.php`.
+3. Stop Apache when finished: `sudo service apache2 stop`.
+
+Deployment: the code is served by Apache from `/var/www/html/moodle`. After any configuration change, reload Apache with `sudo service apache2 restart`. Keep the web root at 0755 (`sudo chmod -R 0755 /var/www/html/moodle`), except during an install or upgrade that needs write access.
 
 Moodle 4.0 no longer receives security updates. For a supported deployment, use Moodle 4.5 LTS with PHP 8.2.
 
